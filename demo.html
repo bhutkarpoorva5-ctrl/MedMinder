@@ -1,0 +1,233 @@
+# Create a complete, single-file portfolio website for Poorva Bhutkar
+# The file will be saved to /mnt/data/poorva-portfolio.html for the user to download.
+
+html = r"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poorva Bhutkar • Portfolio</title>
+  <meta name="description" content="Portfolio website for Poorva Bhutkar — B.Sc. IT graduate. Skills: HTML, CSS, Figma, Python, Photoshop. Experience in Banking Operations." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#6C63FF;--brand-600:#5952E3;--ink:#101114;--ink-2:#3B3E45;
+      --bg:#0F1220;--card:#171A2B;--acc:#22D3EE;--muted:#9AA3B2;--white:#fff
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .container{max-width:1120px;margin:0 auto;padding:0 24px}
+    /* Navbar */
+    .nav{position:sticky;top:0;z-index:100;background:rgba(15,18,32,.85);backdrop-filter:saturate(120%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+    .brand{font-family:Poppins,Inter,sans-serif;font-weight:700;font-size:24px;letter-spacing:.3px}
+    .nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+    .nav a{color:var(--white);text-decoration:none;padding:8px 12px;border-radius:999px;display:block}
+    .nav a:hover{background:rgba(34,211,238,.12)}
+    .nav a.active{outline:2px solid rgba(34,211,238,.6)}
+    /* Hero */
+    header.hero{position:relative;overflow:hidden}
+    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:96px 0}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid rgba(34,211,238,.6);padding:8px 12px;border-radius:999px;color:#BFEFFF}
+    .pill .dot{width:8px;height:8px;border-radius:999px;background:#7ADDF1}
+    h1{font-family:Poppins,Inter,sans-serif;font-weight:700;font-size:52px;line-height:1.15;margin:16px 0}
+    .gradient-text{background:linear-gradient(90deg,var(--white),#CFE7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+    h2{font-family:Poppins,Inter,sans-serif;font-weight:700;font-size:28px;margin:0 0 16px}
+    .sub{color:var(--muted)}
+    .cta{display:flex;gap:12px;margin-top:20px}
+    .btn{border:none;border-radius:999px;padding:12px 20px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+    .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(108,99,255,.35)}
+    .btn-primary:hover{background:var(--brand-600)}
+    .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
+    .art{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(80% 80% at 20% 20%,rgba(108,99,255,.45),transparent),linear-gradient(135deg,rgba(34,211,238,.35),transparent),#12162a;min-height:440px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+    .float{position:absolute;border-radius:999px;opacity:.4;animation:float 9s ease-in-out infinite}
+    .float.one{width:240px;height:240px;left:-60px;top:-60px;background:radial-gradient(circle at 30% 30%,#7ADDF1,transparent)}
+    .float.two{width:180px;height:180px;right:-40px;top:20px;background:radial-gradient(circle at 30% 30%,#6C63FF,transparent);animation-duration:7s}
+    .float.three{width:120px;height:120px;left:40%;bottom:-40px;background:radial-gradient(circle at 30% 30%,#22D3EE,transparent);animation-duration:6s}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+    /* Sections */
+    section{padding:72px 0}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:32px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .grid-edu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .edu{padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02)}
+    .skills{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+    .skill{background:var(--card);border-radius:16px;padding:20px;text-align:center;border:1px solid rgba(255,255,255,.06);transition:.2s transform,.2s box-shadow}
+    .skill:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+    .xp-list{display:flex;flex-direction:column;gap:16px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);font-size:13px;color:#CFE7FF}
+    .project-thumb{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,rgba(108,99,255,.35),rgba(34,211,238,.25));border:1px dashed rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+    .project-thumb span{opacity:.8}
+    .contact{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+    /* Reveal animation */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    /* Footer */
+    footer{padding:32px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);text-align:center}
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero-inner{grid-template-columns:1fr}
+      .skills{grid-template-columns:repeat(3,1fr)}
+      .grid-3{grid-template-columns:1fr 1fr}
+      .grid-edu{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      h1{font-size:40px}
+      .skills{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:1fr}
+      .nav-inner{height:auto;padding:12px 0;gap:12px;flex-wrap:wrap}
+      .nav ul{flex-wrap:wrap;justify-content:flex-end}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav" aria-label="Primary">
+    <div class="container nav-inner">
+      <div class="brand">Poorva<span style="color:#9AA3B2">.</span></div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="pill"><span class="dot"></span> Graduate • B.Sc. IT</span>
+        <h1 class="gradient-text">Poorva Bhutkar</h1>
+        <p class="sub">Front‑end curious • Visual thinker • Detail‑oriented</p>
+        <p>I enjoy turning ideas into clean, accessible interfaces. Currently growing my skills in <strong>HTML, CSS, Figma, Python</strong> and <strong>Photoshop</strong>.</p>
+        <div class="cta">
+          <!-- Replace # with your resume link -->
+          <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Download Resume</a>
+          <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="art" role="img" aria-label="Abstract hero art with animated shapes">
+        <div class="float one"></div>
+        <div class="float two"></div>
+        <div class="float three"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ABOUT -->
+    <section id="about" class="reveal" aria-labelledby="about-title">
+      <div class="card">
+        <h2 id="about-title">About Me</h2>
+        <p>Hi! I’m <strong>Poorva</strong>, a B.Sc. IT graduate with a strong interest in front‑end and product design. I love clean layouts, smooth micro‑interactions, and writing maintainable code.</p>
+        <div class="grid-edu">
+          <div class="edu"><strong>10th</strong><br>IES School, Bandra</div>
+          <div class="edu"><strong>12th</strong><br>Sathaye College, Vile Parle</div>
+          <div class="edu"><strong>B.Sc. IT</strong><br>D. G. Ruparel College</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skills">
+        <div class="skill" role="img" aria-label="HTML">HTML</div>
+        <div class="skill" role="img" aria-label="CSS">CSS</div>
+        <div class="skill" role="img" aria-label="Figma">Figma</div>
+        <div class="skill" role="img" aria-label="Python">Python</div>
+        <div class="skill" role="img" aria-label="Photoshop">Photoshop</div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="xp-list">
+        <div class="card">
+          <strong>Banking Operations</strong> — Apr 2025 – Present
+          <ul>
+            <li>Streamlined routine operations and improved reporting accuracy.</li>
+            <li>Coordinated with teams to resolve queries faster.</li>
+            <li>Handled sensitive data with a compliance‑first mindset.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="project-thumb"><span>16:9 Placeholder</span></div>
+          <h3>Project One</h3>
+          <p class="sub">Short description of what this project does and your role.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Figma</span></div>
+        </article>
+        <article class="card">
+          <div class="project-thumb"><span>16:9 Placeholder</span></div>
+          <h3>Project Two</h3>
+          <p class="sub">Add details later to keep layout consistent.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">UI</span></div>
+        </article>
+        <article class="card">
+          <div class="project-thumb"><span>16:9 Placeholder</span></div>
+          <h3>Project Three</h3>
+          <p class="sub">Placeholder card you can replace.</p>
+          <div class="tags"><span class="tag">Photoshop</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Let’s build something together.</p>
+      <a class="btn btn-primary" href="mailto:yourname@example.com">Email Me</a>
+      <p class="sub">Mumbai, India</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Poorva Bhutkar</div>
+  </footer>
+
+  <script>
+    // Update footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, {threshold: 0.15});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Simple scroll-spy for navbar active state
+    const sections = [...document.querySelectorAll('main section')];
+    const navLinks = [...document.querySelectorAll('.nav a')];
+    const spy = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+        }
+      });
+    }, {rootMargin: '-40% 0px -55% 0px', threshold: 0});
+    sections.forEach(s => spy.observe(s));
+  </script>
+</body>
+</html>
+"""
+path = "/mnt/data/poorva-portfolio.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+path
